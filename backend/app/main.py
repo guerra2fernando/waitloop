@@ -66,6 +66,9 @@ app = FastAPI(
         "A waitlist that grows itself: referral queue jumps, invite waves, milestone drops."
     ),
     lifespan=lifespan,
+    # FastAPI 0.165 ships native telemetry that currently conflicts with the
+    # bundled OpenTelemetry API. We do our own logging, so disable all of it.
+    telemetry={"tracing": False, "metrics": False, "logs": False},
 )
 
 if settings.cors_origin_list:
