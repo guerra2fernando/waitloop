@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     smtp_starttls: bool = True
     resend_api_key: str = ""
     resend_base_url: str = "https://api.resend.com"
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: str = ""
+    cloudflare_api_base: str = "https://api.cloudflare.com/client/v4"
     email_suppression_hours: int = 20
     email_daily_cap: int = 2
 

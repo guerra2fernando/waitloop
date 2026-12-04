@@ -13,6 +13,6 @@
     }
   ],
   "vars": {
-    "ORIGIN": "http://ORIGIN_IP:8080"
+    "ORIGIN": "http://34.204.115.132.sslip.io:8080"
   }
 }

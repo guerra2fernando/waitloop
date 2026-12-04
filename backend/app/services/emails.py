@@ -295,6 +295,33 @@ async def deliver(to_email: str, subject: str, html: str, text: str) -> tuple[st
         except Exception as exc:  # pragma: no cover
             return "failed", "resend", str(exc)[:300]
 
+    if provider == "cloudflare" and settings.cloudflare_api_token and settings.cloudflare_account_id:
+        try:
+            async with httpx.AsyncClient(timeout=25) as client:
+                r = await client.post(
+                    f"{settings.cloudflare_api_base.rstrip('/')}/accounts/"
+                    f"{settings.cloudflare_account_id}/email/sending/send",
+                    headers={"Authorization": f"Bearer {settings.cloudflare_api_token}"},
+                    json={
+                        "to": to_email,
+                        "from": settings.email_from,
+                        "subject": subject,
+                        "html": html,
+                        "text": text,
+                    },
+                )
+            payload = r.json() if r.content else {}
+            if r.status_code >= 300 or not payload.get("success", False):
+                errors = payload.get("errors") or []
+                detail = "; ".join(
+                    str(e.get("message", e)) if isinstance(e, dict) else str(e) for e in errors
+                )
+                return "failed", "cloudflare", (detail or r.text)[:300]
+            result = payload.get("result") or {}
+            return "sent", "cloudflare", result.get("message_id", "")
+        except Exception as exc:  # pragma: no cover
+            return "failed", "cloudflare", str(exc)[:300]
+
     # Console provider: fully functional product, email captured in the outbox.
     logger.info("[email:console] to=%s subject=%s", to_email, subject)
     return "logged", "console", ""

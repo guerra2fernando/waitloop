@@ -9,6 +9,12 @@ the queue goes quiet.
 
 Live at **[waitloop.lengrowth.com](https://waitloop.lengrowth.com)**.
 
+![Waitloop marketing page](docs/hero.png)
+
+| Public waitlist | Operator dashboard |
+| --- | --- |
+| ![Waitlist page](docs/waitlist.png) | ![Dashboard](docs/dashboard.png) |
+
 ---
 
 ## The four loops
@@ -186,6 +192,7 @@ ssh ubuntu@<ip> 'sudo bash /opt/waitloop/deploy/release.sh'
 | `console` (default) | Renders the full HTML and stores it in the outbox. Nothing leaves the server. |
 | `smtp` | Sends through any SMTP relay (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`). |
 | `resend` | Sends through Resend (`RESEND_API_KEY`). |
+| `cloudflare` | Sends through Cloudflare Email Service (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`). Requires the sender domain to be onboarded for Email Sending. |
 
 Templates are editable per project and support `{{ first_name }}`, `{{ position }}`,
 `{{ referral_link }}`, `{{ milestone_title }}`, `{{ invite_url }}` and friends. The outbox records
