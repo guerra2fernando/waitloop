@@ -37,3 +37,7 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Wrangler local state
+.wrangler/
+
