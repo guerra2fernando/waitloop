@@ -146,6 +146,14 @@ def test_auth_and_dashboard(client):
     assert r.status_code == 200, r.text
 
 
+def test_demo_project_is_protected(client):
+    client.post("/api/auth/login", json={"email": "demo@waitloop.dev", "password": "waitloop"})
+    r = client.delete("/api/projects/waitloop")
+    assert r.status_code == 403, r.text
+    r = client.patch("/api/projects/waitloop", json={"is_published": False})
+    assert r.status_code == 403, r.text
+
+
 def test_cohort_fill_send_open_claim(client):
     client.post("/api/auth/login", json={"email": "demo@waitloop.dev", "password": "waitloop"})
     r = client.post(

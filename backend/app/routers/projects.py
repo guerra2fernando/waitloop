@@ -28,6 +28,9 @@ from app.utils import utcnow
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 
+DEMO_EMAIL = "demo@waitloop.dev"
+DEMO_SLUG = "waitloop"
+
 
 def _slugify(value: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
@@ -126,9 +129,19 @@ async def get_project(project: Project = Depends(get_owned_project)):
 async def update_project(
     payload: ProjectUpdate,
     project: Project = Depends(get_owned_project),
+    user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     data = payload.model_dump(exclude_unset=True)
+    if (
+        project.slug == DEMO_SLUG
+        and user.email == DEMO_EMAIL
+        and data.get("is_published") is False
+    ):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "The live demo project must stay published.",
+        )
     for key, value in data.items():
         setattr(project, key, value)
     await db.commit()
@@ -138,8 +151,15 @@ async def update_project(
 
 @router.delete("/{slug}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_project(
-    project: Project = Depends(get_owned_project), db: AsyncSession = Depends(get_db)
+    project: Project = Depends(get_owned_project),
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
+    if project.slug == DEMO_SLUG and user.email == DEMO_EMAIL:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "The live demo project cannot be deleted.",
+        )
     await db.delete(project)
     await db.commit()
     return None
