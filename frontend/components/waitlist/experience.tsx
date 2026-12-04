@@ -249,7 +249,8 @@ function YourLoop({
           </ProgressRing>
           <div className="mt-3 flex items-center gap-2">
             <Pill tone="lime">
-              <Sparkles className="h-3 w-3" /> {status.referral_count} referrals
+              <Sparkles className="h-3 w-3" /> {status.referral_count}{" "}
+              {status.referral_count === 1 ? "referral" : "referrals"}
             </Pill>
             {status.invites_open && <Pill tone="ember">invite open</Pill>}
           </div>

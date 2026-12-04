@@ -38,7 +38,7 @@ export function ClaimPanel({ invite }: { invite: Invite }) {
       <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full border border-white/[0.08]" />
       <div className="pointer-events-none absolute -right-10 -top-10 h-[360px] w-[360px] rounded-full border border-lime/25" />
 
-      <div className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-5 py-12 sm:px-8">
+      <div className="relative mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-6 sm:px-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="text-[15px] font-semibold tracking-[-0.03em]">
             waitloop<span className="text-lime">.</span>
@@ -46,7 +46,8 @@ export function ClaimPanel({ invite }: { invite: Invite }) {
           <span className="eyebrow text-[9px] text-paper/35">private invite</span>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-white/15 bg-paper text-ink shadow-2xl">
+        <div className="flex flex-1 flex-col justify-center py-10">
+        <div className="overflow-hidden rounded-3xl border border-white/15 bg-paper text-ink shadow-2xl">
           <div className="h-1.5" style={{ background: invite.accent || "#C8FF4D" }} />
           <div className="p-6 sm:p-8">
             <div className="flex items-center justify-between">
@@ -139,6 +140,7 @@ export function ClaimPanel({ invite }: { invite: Invite }) {
         <div className="mt-6 flex items-center justify-between text-[10.5px] text-paper/30">
           <span className="mono">issued by {invite.project_name}</span>
           <span className="mono">one seat · one person</span>
+        </div>
         </div>
       </div>
     </div>
