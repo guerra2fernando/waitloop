@@ -281,20 +281,24 @@ async def join(slug: str, payload: JoinIn, request: Request, db: AsyncSession = 
         ).scalar_one_or_none()
 
     now = utcnow()
+    # With no delivery provider configured (console mode), trapping a visitor in
+    # "pending" would make the product unusable. Auto-confirm instead; as soon as
+    # SMTP/Resend/Cloudflare is configured, double opt-in applies normally.
+    requires_confirmation = project.double_opt_in and settings.email_provider != "console"
     sub = Subscriber(
         project_id=project.id,
         email=email,
         name=payload.name.strip()[:120],
         ref_code=new_ref_code(),
         confirm_token=new_token(24),
-        status="pending" if project.double_opt_in else "confirmed",
+        status="pending" if requires_confirmation else "confirmed",
         referred_by_id=referrer.id if referrer else None,
         source=(payload.source or "direct")[:80],
         utm_source=payload.utm_source[:120],
         utm_medium=payload.utm_medium[:120],
         utm_campaign=payload.utm_campaign[:120],
         country=request.headers.get("cf-ipcountry", "")[:8],
-        confirmed_at=None if project.double_opt_in else now,
+        confirmed_at=None if requires_confirmation else now,
         created_at=now,
         updated_at=now,
     )
@@ -314,7 +318,7 @@ async def join(slug: str, payload: JoinIn, request: Request, db: AsyncSession = 
         )
     )
 
-    if project.double_opt_in:
+    if requires_confirmation:
         await send_email(
             db,
             project=project,

@@ -189,7 +189,7 @@ ssh ubuntu@<ip> 'sudo bash /opt/waitloop/deploy/release.sh'
 
 | Provider | Behaviour |
 | --- | --- |
-| `console` (default) | Renders the full HTML and stores it in the outbox. Nothing leaves the server. |
+| `console` (default) | Renders the full HTML and stores it in the outbox. Nothing leaves the server. Joins auto-confirm in this mode so the product stays fully explorable without an email provider. |
 | `smtp` | Sends through any SMTP relay (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`). |
 | `resend` | Sends through Resend (`RESEND_API_KEY`). |
 | `cloudflare` | Sends through Cloudflare Email Service (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`). Requires the sender domain to be onboarded for Email Sending. |

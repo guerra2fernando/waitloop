@@ -5,6 +5,9 @@ os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{tempfile.gettempdir()}/waitl
 os.environ["SEED_DEMO"] = "true"
 os.environ["NUDGE_ENABLED"] = "false"
 os.environ["COOKIE_SECURE"] = "false"
+# Non-console provider => double opt-in is exercised. Without an API key the
+# delivery layer falls back to the outbox, so the test stays hermetic.
+os.environ["EMAIL_PROVIDER"] = "resend"
 
 import pytest
 from fastapi.testclient import TestClient
