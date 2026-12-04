@@ -7,7 +7,7 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Cohort, CohortMember, Milestone, MilestoneUnlock, Project, Subscriber
-from app.utils import as_aware, first_name, utcnow
+from app.utils import as_aware, first_name, mask_email, utcnow
 
 ACTIVE_STATUSES = ("confirmed", "invited", "activated", "converted")
 FUNNEL_STATUSES = ("pending", "confirmed", "invited", "activated", "converted")
@@ -146,7 +146,7 @@ async def status_payload(db: AsyncSession, project: Project, sub: Subscriber) ->
     return {
         "ref_code": sub.ref_code,
         "name": sub.name,
-        "email": sub.email,
+        "email": mask_email(sub.email),
         "status": sub.status,
         "position": position,
         "queue_size": total,

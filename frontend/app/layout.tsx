@@ -38,12 +38,21 @@ export const metadata: Metadata = {
     url: baseUrl,
     siteName: "Waitloop",
     type: "website",
+    images: [
+      {
+        url: "/w/waitloop/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Waitloop — a waitlist that grows itself",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Waitloop — a waitlist that grows itself",
     description:
       "Turn a static queue into a compounding acquisition channel.",
+    images: ["/w/waitloop/opengraph-image"],
   },
   robots: { index: true, follow: true },
 };
