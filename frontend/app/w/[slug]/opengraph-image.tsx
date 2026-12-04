@@ -71,7 +71,15 @@ export default async function Image({
               border: `5px solid ${accent}`,
             }}
           />
-          <div style={{ fontSize: 22, letterSpacing: "-0.02em", fontWeight: 600 }}>
+          <div
+            style={{
+              fontSize: 22,
+              letterSpacing: "-0.02em",
+              fontWeight: 600,
+              display: "flex",
+              alignItems: "baseline",
+            }}
+          >
             waitloop<span style={{ color: accent }}>.</span>
           </div>
           <div
@@ -96,7 +104,7 @@ export default async function Image({
               color: accent,
             }}
           >
-            {name} · private beta
+            {`${name} · private beta`}
           </div>
           <div
             style={{
