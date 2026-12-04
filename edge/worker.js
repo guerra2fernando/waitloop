@@ -14,32 +14,6 @@ export default {
       return new Response("Waitloop edge is not configured", { status: 500 });
     }
 
-    if (incoming.pathname === "/__edge") {
-      const targets = [
-        origin + "/health",
-        "https://httpbin.org/status/200",
-        "http://34.204.115.132.sslip.io:8080/health",
-      ];
-      const results = [];
-      for (const t of targets) {
-        try {
-          const r = await fetch(t, { redirect: "manual" });
-          const text = await r.text();
-          results.push({
-            target: t,
-            status: r.status,
-            headers: Object.fromEntries(r.headers),
-            body: text.slice(0, 300),
-          });
-        } catch (error) {
-          results.push({ target: t, error: String(error) });
-        }
-      }
-      return new Response(JSON.stringify({ origin, results }, null, 2), {
-        headers: { "content-type": "application/json" },
-      });
-    }
-
     const target = new URL(incoming.pathname + incoming.search, origin);
     const headers = new Headers(request.headers);
     headers.set("X-Waitloop-Edge", env.EDGE_SECRET);
